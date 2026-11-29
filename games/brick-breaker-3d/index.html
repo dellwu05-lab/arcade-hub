@@ -435,9 +435,11 @@
       } catch (e) {}
       renderBadge();
     }
+    // Base income balance: tuned so a typical run earns about the same as star-blaster-3d
+    const BASE_COIN_MULT = 3.1;
     function scale(base, kind, currentRun) {
       const sub = kind === 'bonus' ? cfg.bonusDropMult : cfg.normalDropMult;
-      const rawVal = Math.max(0, Number(base) || 0) * cfg.coinMultiplier * sub;
+      const rawVal = Math.max(0, Number(base) || 0) * cfg.coinMultiplier * sub * BASE_COIN_MULT;
       let gain = Math.floor(rawVal);
       if (Math.random() < (rawVal - gain)) gain += 1;
       if (cfg.maxCoinsPerRun > 0 && typeof currentRun === 'number') {
