@@ -48,3 +48,33 @@
 #startOverlay .start-cta-2 { display: block; width: 100%; margin: 8px 0 0; padding: 11px 14px; font-size: 14px; }
 #startOverlay .sso-strip { margin: 0 0 10px; border-radius: 12px; padding: 8px 12px; }
 #startOverlay .sso-strip, #startOverlay .sso-banner { text-align: left; }
+
+/* ===== Simplified start screen (less text, details on demand) ===== */
+/* Intro paragraph right under the title is redundant */
+#startOverlay .panel > h1 + .subtitle, #startOverlay .panel > h1 + .sub { display: none; }
+#startOverlay h1 { margin-bottom: 12px; }
+
+/* Character cards: name + status only; details appear on the equipped card */
+#startOverlay .hero-desc, #startOverlay .hero-stats-row, #startOverlay .ship-desc, #startOverlay .ship-stats-row,
+#startOverlay .car-desc { display: none; }
+#startOverlay .hero-card.sel .hero-stats-row, #startOverlay .ship-card.selected .ship-stats-row,
+#startOverlay .hero-card.sel .hero-desc, #startOverlay .ship-card.selected .ship-desc,
+#startOverlay .car-card.sel .car-desc { display: flex; }
+#startOverlay .hero-card.sel .hero-desc, #startOverlay .ship-card.selected .ship-desc, #startOverlay .car-card.sel .car-desc { display: block; }
+#startOverlay .hero-card, #startOverlay .ship-card, #startOverlay .car-card, #startOverlay .theme-card { padding-top: 9px; padding-bottom: 9px; }
+#startOverlay .hero-grid, #startOverlay .ship-grid, #startOverlay .car-grid, #startOverlay .theme-grid { max-height: 230px; }
+
+/* Permanent upgrades: drop segment bars, keep level + cost */
+#startOverlay .perm-bars, #startOverlay .pu-pips { display: none; }
+
+/* Enemy guide: collapsed by default */
+#startOverlay details.collapsible { margin: 0 0 10px; text-align: left; }
+#startOverlay details.collapsible > summary {
+  cursor: pointer; list-style: none; font-size: 12px; font-weight: 800; color: #cbd5e1; padding: 8px 12px;
+  border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+}
+#startOverlay details.collapsible > summary::-webkit-details-marker { display: none; }
+#startOverlay details.collapsible[open] > summary { margin-bottom: 8px; }
+
+/* Control hints: single muted line */
+#startOverlay .panel > p.sub:last-child, #startOverlay .panel > p.sub:last-of-type { font-size: 11px; opacity: .65; margin-bottom: 4px; }
